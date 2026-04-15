@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: zaem-host
+    env: python
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 1 --threads 4
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: MONGODB_URI
+        value: mongodb+srv://omar_admin:OmarHost2026@cluster0.mongodb.net/omar_host_db?retryWrites=true&w=majority
+      # اختر إما استخدام MongoDB أو لا - إذا تركتها فارغة، سيستخدم التخزين المحلي
+    healthCheckPath: /api/ping
